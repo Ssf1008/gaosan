@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>给高三的你</title>
+  <meta name="description" content="写给正在备考的高三学子。累了就打开这一页，读一句，再继续。">
+  <meta property="og:title" content="给高三的你">
+  <meta property="og:description" content="你已经走了很远。剩下的路，按你的步子走就好。">
+  <style>
+    :root {
+      --ink: #1c2430;
+      --muted: #5e584e;
+      --soft: #8a8174;
+      --accent: #b24a28;
+      --green: #2c4a3c;
+      --paper: #f3ecdf;
+      --card: rgba(255, 251, 245, 0.78);
+      --line: rgba(28, 36, 48, 0.12);
+      --shadow: 0 18px 50px rgba(70, 48, 24, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background:
+        radial-gradient(ellipse 80% 50% at 10% -10%, rgba(178, 74, 40, 0.14), transparent 55%),
+        radial-gradient(ellipse 70% 45% at 110% 20%, rgba(44, 74, 60, 0.12), transparent 50%),
+        radial-gradient(ellipse 60% 40% at 50% 120%, rgba(178, 74, 40, 0.08), transparent 50%),
+        var(--paper);
+      line-height: 1.75;
+    }
+
+    .wrap {
+      width: min(720px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 48px 0 72px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--green);
+      letter-spacing: 0.18em;
+      font-size: 13px;
+    }
+
+    .seal {
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-family: "Songti SC", "STSong", "SimSun", serif;
+      font-size: 16px;
+      letter-spacing: 0;
+      transform: rotate(-8deg);
+    }
+
+    h1 {
+      margin: 22px 0 8px;
+      font-family: "Songti SC", "STSong", "SimSun", "Palatino Linotype", serif;
+      font-weight: 600;
+      font-size: clamp(36px, 6vw, 52px);
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 36em;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .quote-card {
+      margin-top: 36px;
+      padding: 32px 28px 24px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    .quote-kicker {
+      margin: 0 0 14px;
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 0.22em;
+    }
+
+    .quote {
+      margin: 0;
+      min-height: 3.2em;
+      font-family: "Songti SC", "STSong", "SimSun", serif;
+      font-size: clamp(22px, 3.5vw, 28px);
+      line-height: 1.65;
+      letter-spacing: 0.02em;
+    }
+
+    .quote.is-fading {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    .quote {
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .quote-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .count {
+      color: var(--soft);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      background: var(--ink);
+      color: #f7f1e6;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font: inherit;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+    }
+
+    button:hover { background: #2a3342; }
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .days {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 22px;
+      border-radius: 18px;
+      background: rgba(44, 74, 60, 0.08);
+    }
+
+    .day-figure {
+      display: flex;
+      align-items: baseline;
+      gap: 2px;
+      color: var(--green);
+      flex: none;
+    }
+
+    .days strong {
+      font-family: "Songti SC", "STSong", "SimSun", serif;
+      font-size: 44px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .day-unit {
+      font-family: "Songti SC", "STSong", "SimSun", serif;
+      font-size: 18px;
+    }
+
+    .days p {
+      margin: 0;
+      color: var(--green);
+      font-size: 14px;
+    }
+
+    .days span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    h2 {
+      margin: 48px 0 6px;
+      font-family: "Songti SC", "STSong", "SimSun", serif;
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    .section-note {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .notes {
+      display: grid;
+      gap: 12px;
+    }
+
+    article {
+      padding: 18px 18px 16px;
+      border-radius: 16px;
+      background: rgba(255, 251, 245, 0.55);
+      border: 1px solid var(--line);
+    }
+
+    article h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 650;
+    }
+
+    article p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .close {
+      margin-top: 48px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .close p {
+      margin: 0;
+      font-family: "Songti SC", "STSong", "SimSun", serif;
+      font-size: clamp(20px, 3vw, 26px);
+      line-height: 1.7;
+    }
+
+    footer {
+      margin-top: 28px;
+      color: var(--soft);
+      font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding-top: 28px; }
+      .quote-card { padding: 24px 18px 18px; }
+      .quote { min-height: 4.6em; }
+      .quote-bar { align-items: flex-start; flex-direction: column-reverse; }
+      .days { align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .quote { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="eyebrow">
+      <div class="seal" aria-hidden="true">励</div>
+      <span>写给高三</span>
+    </div>
+    <h1>给正在赶路的你</h1>
+    <p class="lead" id="greeting">这一页不布置作业。累了就读一句，然后按你自己的节奏继续。</p>
+
+    <section class="quote-card" aria-labelledby="quote-kicker">
+      <p class="quote-kicker" id="quote-kicker">今日一句</p>
+      <p class="quote" id="quote"></p>
+      <div class="quote-bar">
+        <button type="button" id="next">再读一句</button>
+        <div class="count" id="count"></div>
+      </div>
+    </section>
+
+    <section class="days" id="days" hidden>
+      <div class="day-figure"><strong id="day-num"></strong><span class="day-unit" id="day-unit"></span></div>
+      <p>
+        距离 2027 年 6 月 7 日
+        <span id="day-note">不必数着天数焦虑。把它当成还握在手里的时间就好。</span>
+      </p>
+    </section>
+
+    <h2>可以记住的几件小事</h2>
+    <p class="section-note">分数会波动。这几件事，做了就会稳一点。</p>
+    <div class="notes">
+      <article>
+        <h3>先做会做的</h3>
+        <p>把有把握的题目先拿下。难题留到后面，心里会松一点，也不会把会做的分弄丢。</p>
+      </article>
+      <article>
+        <h3>错题比新卷诚实</h3>
+        <p>与其再拆一套新卷，不如把上周错过的地方真正弄懂。同一类错误少犯一次，就是进步。</p>
+      </article>
+      <article>
+        <h3>休息写进计划里</h3>
+        <p>给今天定一个结束的时间。到点就停。看不进去的那一个小时，不如闭上眼。</p>
+      </article>
+      <article>
+        <h3>一次考试不是终审</h3>
+        <p>模拟考的名次会变。它只是告诉你哪里还不稳，不是给你这个人下判决。</p>
+      </article>
+      <article>
+        <h3>只和昨天的自己比</h3>
+        <p>同桌刷到第几套，不用管。卷子上写的是你的名字。你今天比昨天清楚一点，就够了。</p>
+      </article>
+    </div>
+
+    <section class="close">
+      <p>你不需要每天都发光。<br>你只需要，在想放下笔的那天，还愿意翻开下一页。</p>
+    </section>
+    <footer>把链接发给同学也没关系。这一页不记录任何人。</footer>
+  </main>
+
+  <script>
+    const lines = [
+      "你已经走了很远。剩下的路，按你的步子走就好。",
+      "高考不奖励从不犯错的人，它奖励把错题一题题弄懂的人。",
+      "不必和别人比进度。卷子上只写你的名字。",
+      "累了就歇十分钟。硬撑到什么都看不进去，反而不划算。",
+      "今天状态一般也没关系。把该做的做完，这一天就没有白过。",
+      "模拟考的名次会变。你这三年攒下的力气，不会突然消失。",
+      "遇到不会的，先跳过。能拿的分，先拿到手里。",
+      "睡一个完整的觉，也是在备考。",
+      "你不是在证明自己够不够好。你是在把已经会的东西，稳稳交出去。",
+      "慢一点没关系。方向对了，每写下一笔都算数。",
+      "错题比分数诚实。它告诉你，下次可以好在哪里。",
+      "清晨那点困，傍晚那点烦，都说明你还在路上。",
+      "爸妈有时话说得很重。你只要守住自己的节奏。",
+      "不会的题先画个圈。你回头还来得及，慌则来不及。",
+      "允许自己有一天什么都不想学。第二天再打开书，仍然算数。"
+    ];
+
+    const quoteEl = document.getElementById("quote");
+    const countEl = document.getElementById("count");
+    const greetingEl = document.getElementById("greeting");
+    const start = dayIndex();
+    let index = start;
+
+    function dayIndex() {
+      const now = new Date();
+      const startOfYear = new Date(now.getFullYear(), 0, 0);
+      const day = Math.floor((now - startOfYear) / 86400000);
+      return day % lines.length;
+    }
+
+    function render(animate) {
+      const apply = () => {
+        quoteEl.textContent = lines[index];
+        countEl.textContent = (index + 1) + " / " + lines.length;
+        quoteEl.classList.remove("is-fading");
+      };
+      if (!animate) {
+        apply();
+        return;
+      }
+      quoteEl.classList.add("is-fading");
+      window.setTimeout(apply, 180);
+    }
+
+    function hourInShanghai() {
+      const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Shanghai",
+        hour: "numeric",
+        hourCycle: "h23"
+      }).formatToParts(new Date());
+      const hour = parts.find((part) => part.type === "hour");
+      return hour ? Number(hour.value) : new Date().getHours();
+    }
+
+    function setGreeting() {
+      const hour = hourInShanghai();
+      let when = "这个时候";
+      if (hour < 5) when = "这么晚";
+      else if (hour < 11) when = "早上好";
+      else if (hour < 14) when = "中午好";
+      else if (hour < 18) when = "下午好";
+      else when = "晚上好";
+      greetingEl.textContent = when + "。这一页不布置作业。累了就读一句，然后按你自己的节奏继续。";
+    }
+
+    function setCountdown() {
+      const target = new Date("2027-06-07T00:00:00+08:00");
+      const box = document.getElementById("days");
+      const num = document.getElementById("day-num");
+      const unit = document.getElementById("day-unit");
+      const note = document.getElementById("day-note");
+      const diff = target.getTime() - Date.now();
+      box.hidden = false;
+      if (diff <= 0) {
+        num.textContent = "到了";
+        unit.textContent = "";
+        note.textContent = "这一程已经走完。无论结果如何，你都认真过。";
+        return;
+      }
+      const days = Math.ceil(diff / 86400000);
+      num.textContent = String(days);
+      unit.textContent = "天";
+    }
+
+    document.getElementById("next").addEventListener("click", () => {
+      index = (index + 1) % lines.length;
+      render(true);
+    });
+
+    setGreeting();
+    setCountdown();
+    render(false);
+  </script>
+</body>
+</html>
